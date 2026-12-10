@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Simulador em tela do Luduran Play Floor, jogo runner 3D pensado para piso LED interativo em eventos.">
+  <title>Luduran Play Floor | Simulador em tela</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Luduranoficiall apresenta</p>
+      <h1>Luduran Play Floor</h1>
+      <p class="lead">Eu desenvolvo um jogo runner 3D pensado para piso LED interativo em eventos, shoppings, feiras e ativações de marca. Neste simulador, eu mostro a corrida do jogador e a grade de painéis ao mesmo tempo, com a mesma pista e a mesma pontuação.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#simulador">Testar agora</a>
+        <a class="button button-whatsapp" href="https://wa.me/5512996262600" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <aside class="price-card" aria-label="Preço e condições">
+      <p class="price-label">Advergame com ativação presencial</p>
+      <p class="price">a partir de <strong>R$ 14.997</strong></p>
+      <p>O hardware do piso e a estrutura do evento ficam por conta do cliente. Eu defino o escopo final depois de conhecer o piso, o espaço e o objetivo da ativação.</p>
+    </aside>
+  </header>
+
+  <main>
+    <section class="honesty" aria-labelledby="honestidade-titulo">
+      <h2 id="honestidade-titulo">O que esta página é, sem rodeio</h2>
+      <p><strong>Este é um simulador em tela, sem piso físico.</strong> O hardware real ainda não foi testado. A integração de sensores depende do fornecedor do piso, do protocolo disponível e de um ensaio no equipamento real antes de qualquer evento pago. O que você testa aqui é a lógica do jogo, a pista, os controles simulados, os modos, a pontuação e a leitura visual das duas vistas.</p>
+    </section>
+
+    <section id="simulador" class="simulator" aria-labelledby="simulador-titulo">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Demonstração jogável</p>
+          <h2 id="simulador-titulo">A corrida e o piso, sincronizados</h2>
+        </div>
+        <p>Eu deixo a atração automática ligada ao abrir a página. Escolha Evento ou Livre para jogar com teclado, toque ou clique nos painéis.</p>
+      </div>
+
+      <div class="controls-panel">
+        <div class="mode-group" role="group" aria-label="Modo de jogo">
+          <button type="button" class="mode-button" data-mode="evento">Evento, 75 segundos</button>
+          <button type="button" class="mode-button" data-mode="livre">Livre</button>
+          <button type="button" class="mode-button is-active" data-mode="atracao">Atração automática</button>
+        </div>
+        <div class="session-group">
+          <label>
+            Nome no ranking
+            <input id="playerName" type="text" maxlength="24" autocomplete="name" placeholder="Jogador">
+          </label>
+          <label>
+            Semente da pista
+            <input id="seedInput" type="text" maxlength="40" value="luduran-play-floor" spellcheck="false">
+          </label>
+          <button type="button" id="startPauseButton" class="button button-primary">Pausar</button>
+          <button type="button" id="restartButton" class="button button-ghost">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="hud" aria-live="off">
+        <div><span>Pontos</span><strong id="hudScore">0</strong></div>
+        <div><span>Distância</span><strong id="hudDistance">0 m</strong></div>
+        <div><span>Tempo</span><strong id="hudTime">0 s</strong></div>
+        <div><span>Moedas</span><strong id="hudCoins">0</strong></div>
+        <div><span>Vidas</span><strong id="hudLives">3</strong></div>
+        <div><span>Multiplicador</span><strong id="hudMultiplier">x1</strong></div>
+        <div class="hud-theme"><span>Tema</span><strong id="hudTheme">Centro da Cidade</strong></div>
+      </div>
+      <p id="statusMessage" class="status" role="status">Demonstração automática em andamento.</p>
+
+      <div class="views">
+        <figure class="view-card view-player">
+          <figcaption>
+            <strong>Vista do jogador</strong>
+            <span>Perspectiva 3D da pista com três faixas</span>
+          </figcaption>
+          <canvas id="gameCanvas" width="960" height="600" aria-label="Corrida 3D do Luduran Play Floor">Seu navegador não conseguiu mostrar o canvas do jogo.</canvas>
+        </figure>
+        <figure class="view-card view-floor">
+          <figcaption>
+            <strong>Vista de cima do piso</strong>
+            <span>Grade de painéis clicável e sincronizada</span>
+          </figcaption>
+          <canvas id="floorCanvas" width="540" height="720" aria-label="Grade de painéis do piso simulado. Clique em uma faixa para simular uma pisada.">Seu navegador não conseguiu mostrar a grade do piso.</canvas>
+        </figure>
+      </div>
+
+      <div class="touch-controls" role="group" aria-label="Controles de toque">
+        <button type="button" data-action="esquerda" aria-label="Mover para a esquerda"><span aria-hidden="true">←</span><small>Esquerda</small></button>
+        <button type="button" data-action="pulo" aria-label="Pular"><span aria-hidden="true">↑</span><small>Pulo</small></button>
+        <button type="button" data-action="deslize" aria-label="Deslizar"><span aria-hidden="true">↓</span><small>Deslize</small></button>
+        <button type="button" data-action="direita" aria-label="Mover para a direita"><span aria-hidden="true">→</span><small>Direita</small></button>
+      </div>
+
+      <div class="instructions">
+        <article>
+          <h3>Teclado e toque</h3>
+          <p>Use as setas ou WASD. Esquerda e direita trocam de faixa. Cima ou W pula a barreira baixa. Baixo ou S desliza sob o bloqueio alto. No celular, use os quatro botões grandes.</p>
+        </article>
+        <article>
+          <h3>Pisada simulada</h3>
+          <p>Clique em uma faixa da grade para pisar nela. O painel central destacado na fileira do jogador faz o pulo. A fileira traseira, na parte de baixo da grade, faz o deslize.</p>
+        </article>
+        <article>
+          <h3>Leitura da pista</h3>
+          <p>A barreira laranja baixa pede pulo. O bloqueio roxo alto pede deslize. O bloco vermelho ocupa a faixa inteira e pede desvio. Toda fileira gerada mantém pelo menos uma faixa livre.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="details" aria-labelledby="regras-titulo">
+      <div>
+        <p class="eyebrow">Regras testáveis</p>
+        <h2 id="regras-titulo">Pontuação, temas e modos</h2>
+        <p>Eu conto um ponto por metro, dez pontos por moeda, cinquenta pontos pelo arco completo de moedas, vinte e cinco pontos pela seta seguida e cinco pontos por obstáculo superado sem toque. A cada dez ações limpas seguidas, o multiplicador dos bônus sobe até x4. Uma colisão zera a sequência.</p>
+        <p>A velocidade cresce com a distância. O Centro da Cidade vai até 400 metros. O Distrito Comercial começa em 400 metros. A Zona Industrial começa em 900 metros. O Distrito Neon começa em 1.500 metros.</p>
+        <p>No modo Evento, a sessão dura 75 segundos. No modo Livre, a corrida segue até a terceira colisão. No modo Atração, o personagem corre sozinho para a demonstração não ficar parada.</p>
+      </div>
+      <aside class="ranking-card" aria-labelledby="ranking-titulo">
+        <h2 id="ranking-titulo">Ranking deste aparelho</h2>
+        <p class="ranking-note">Eu guardo somente as dez melhores sessões no armazenamento local do seu navegador. Nada sai deste aparelho por esta página.</p>
+        <ol id="rankingList"></ol>
+        <p id="rankingEmpty">Ainda não existe sessão encerrada neste aparelho.</p>
+        <button type="button" id="clearRankingButton" class="button button-ghost button-small">Limpar ranking local</button>
+      </aside>
+    </section>
+
+    <section class="offer" aria-labelledby="oferta-titulo">
+      <div>
+        <p class="eyebrow">Para a sua ativação</p>
+        <h2 id="oferta-titulo">Eu adapto o jogo à marca e ao espaço</h2>
+        <p>Eu posso ajustar tema, cores, ritmo da sessão, ranking e apresentação conforme o evento. Antes de fechar a parte física, eu preciso conhecer o fornecedor do piso, o tamanho da grade, o protocolo dos sensores e a estrutura de tela e som do local.</p>
+        <p class="offer-price">Advergame com ativação presencial a partir de <strong>R$ 14.997</strong>. O hardware do piso e a estrutura do evento ficam por conta do cliente.</p>
+      </div>
+      <a class="button button-whatsapp button-large" href="https://wa.me/5512996262600" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Luduranoficiall. CNPJ MEI 65.222.435/0001-26. Eu atendo 100% home office, por texto, para todo o Brasil.</p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5512996262600" target="_blank" rel="noopener" aria-label="Falar com a Luduranoficiall no WhatsApp">WhatsApp</a>
+
+  <script src="game-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
